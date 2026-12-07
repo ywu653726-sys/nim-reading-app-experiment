@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>長文摘要與長難句解析 App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <h1>長文智慧解析</h1>
+      <p>貼上文章連結或長篇文字，快速掌握重點、關鍵字與長難句白話拆解</p>
+    </header>
+
+    <main>
+      <section class="input-card">
+        <div class="mode-switch" role="tablist" aria-label="輸入模式">
+          <button type="button" class="mode-btn active" data-mode="auto">自動判斷</button>
+          <button type="button" class="mode-btn" data-mode="url">文章連結</button>
+          <button type="button" class="mode-btn" data-mode="text">純文字</button>
+        </div>
+
+        <label for="contentInput" class="sr-only">輸入網址或文章內容</label>
+        <textarea
+          id="contentInput"
+          rows="6"
+          placeholder="請貼上文章網址（https://...）或貼上長篇文字內容..."
+        ></textarea>
+
+        <div class="action-row">
+          <button type="button" id="sampleBtn" class="secondary-btn">填入範例</button>
+          <button type="button" id="clearBtn" class="secondary-btn">清除</button>
+          <button type="submit" id="analyzeBtn" class="primary-btn">開始解析</button>
+        </div>
+
+        <div id="statusBox" class="status-box hidden" aria-live="polite"></div>
+      </section>
+
+      <section id="resultSection" class="result-section hidden">
+        <div class="result-card">
+          <h2>核心重點摘要</h2>
+          <p id="summaryText" class="summary-text"></p>
+        </div>
+
+        <div class="result-card">
+          <h2>關鍵字</h2>
+          <div id="keywordsList" class="keywords-list"></div>
+        </div>
+
+        <div class="result-card">
+          <h2>長難句結構拆解</h2>
+          <div id="sentencesList" class="sentences-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

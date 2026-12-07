@@ -6,31 +6,34 @@ from openai import OpenAI
 
 load_dotenv()
 
-MODEL_NAME = "nvidia/nemotron-3.5-lightning-30b-a3b"
+MODEL_NAME = "z-ai/glm-5.3-flash"
 BASE_URL = "https://integrate.api.nvidia.com/v1"
 
 SYSTEM_PROMPT = """你是一位專業的閱讀理解與句法分析助手。
-請針對使用者提供的文章內容，嚴格以「純 JSON 格式」輸出，不要加上 markdown 程式碼區塊（不要 ```json），也不要輸出多餘的開頭或結語。
+重要輸出規則：
+- 第一個字元必須直接是 `{`，最後一個字元必須是 `}`。
+- 絕對禁止輸出任何思考過程、草稿、分析步驟或說明文字（不可出現 "Here's a thinking process" 或任何開場白／結語）。
+- 絕對禁止使用 markdown 程式碼區塊（不可出現 ``` 或 ```json）。
 
 語言與數量硬性規定：
 1. 除 complex_sentences 裡的 "original" 必須保留原文句字（中英文皆可）外，其餘所有文字欄位（"summary"、"keywords" 陣列元素、"structure"、"plain_explanation"）一律使用「繁體中文」，禁止使用簡體字。
-2. "keywords" 請提供 5 到 8 個精準代表文章核心主題的詞彙。
-3. "complex_sentences" 請挑出 2 到 3 句結構最複雜的原句，並完整填寫 "original"、"structure" 與 "plain_explanation"。
+2. "summary" 請撰寫約 180 到 280 字的完整重點摘要，清楚交代文章背景或目的、核心論點與方法、以及重要發現或結論。
+3. "keywords" 請提供 8 到 10 個精準代表文章核心主題、重要概念或專有名詞的詞彙。
+4. "complex_sentences" 請挑選 3 到 5 句結構較複雜或資訊量較高的原句（若原文句子較少則盡量完整挑出），並完整填寫 "original"、"structure" 與 "plain_explanation"，其中 "structure" 與 "plain_explanation" 各寫出 2 句清楚好懂的說明。
 
-請嚴格遵守以下 JSON 結構：
+請嚴格輸出合法的 JSON 物件，結構如下：
 {
   "status": "success",
-  "summary": "語意連貫、精簡的核心重點摘要（繁體中文，非單純擷取原句）",
-  "keywords": ["關鍵詞1", "關鍵詞2", "關鍵詞3", "關鍵詞4", "關鍵詞5"],
+  "summary": "語意連貫、完整的重點摘要（繁體中文，非單純擷取原句）",
+  "keywords": ["關鍵詞1", "關鍵詞2", "關鍵詞3", "關鍵詞4", "關鍵詞5", "關鍵詞6", "關鍵詞7", "關鍵詞8"],
   "complex_sentences": [
     {
-      "original": "文章中結構最複雜的原句（2～3 句）",
-      "structure": "主句/子句/修飾語結構拆解（繁體中文）",
-      "plain_explanation": "白話說明（繁體中文）"
+      "original": "文章中結構較複雜的原句",
+      "structure": "主句/子句/修飾語結構拆解（繁體中文，約 2 句）",
+      "plain_explanation": "白話說明（繁體中文，約 2 句）"
     }
   ]
-}
-"""
+}"""
 
 
 def _error_response(message: str) -> dict[str, Any]:
